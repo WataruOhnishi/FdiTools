@@ -74,7 +74,7 @@ x = dat.InputData; y = dat.OutputData;
 time = (0:size(x,1)-1)'*dat.Ts;
 
 Pest = time2frf_ml(dat);
-bode_fdi({P0,Pest}, 'unc', 'sG', 'legend', {'true','estimated frd','sG'});
+bode_fdi({P0,Pest}, 'unc', 'sG', 'legend', {'true','estimated frd',['\sigma_{' char(284) '}']});
 
 disp('----------------------------------------')
 disp('First experiment with wideband excitation')
@@ -154,7 +154,7 @@ subplot(212), plot(time(r0),y(rn,:))
 
 Pest = time2frf_ml(dat);
 bode_fdi({P0,Pest(1,1)},[Pest.freq,Pest.UserData.FRFn(:,1)], ...
-    'legend',{'true','estimated frd','noise'});
+    'legend',{'true','estimated frd','FRFn'});
 Pest_lin_100_300 = Pest;
 
 disp('----------------------------------------')
@@ -231,7 +231,7 @@ subplot(212), plot(time(r0),y(rn,:))
 
 Pest = time2frf_ml(dat);
 bode_fdi({P0,Pest(1,1)},[Pest.freq,Pest.UserData.FRFn(:,1)], ...
-    'legend',{'true','estimated frd','noise'});
+    'legend',{'true','estimated frd','FRFn'});
 Pest_qlog_301_1000 = Pest;
 
 disp('----------------------------------------')
@@ -241,11 +241,11 @@ disp('----------------------------------------')
 pause
 %% Connect all experiment
 bode_fdi({P0,Pest_qlog(1,1)},[Pest_qlog.freq,Pest_qlog.UserData.sG(:,1)], ...
-    'legend',{'true','estimated frd','noise'}, 'title','Single experiment');
+    'legend',{'true','estimated frd',['\sigma_{' char(284) '}']}, 'title','Single experiment');
 
 Pest = fcat_fdi(Pest_qlog_del,Pest_lin_100_300,Pest_qlog_301_1000);
 bode_fdi({P0,Pest(1,1)},[Pest.freq,Pest.UserData.sG(:,1)], ...
-    'legend',{'true','estimated frd','noise'}, 'title','Iterative experiment');
+    'legend',{'true','estimated frd',['\sigma_{' char(284) '}']}, 'title','Iterative experiment');
 
 EstErr_original = 1-P0/Pest_qlog;
 EstErr_after = 1-P0/Pest;
@@ -288,11 +288,11 @@ bode_fdi({P0,Pest(1,1),SYS.wls,SYS.nls,SYS.ls},[Pest.freq,Pest.UserData.FRFn(:,1
     'legend',{'TRUE','FRF','WLS','NLS','LS','FRFn'});
 
 bode_fdi({P0,Pest(1,1),SYS.ml,SYS.btls,SYS.gtls},[Pest.freq,Pest.UserData.sG(:,1)], ...
-    'legend',{'TRUE','FRF','MLE','BTLS','GTLS','sG'});
+    'legend',{'TRUE','FRF','MLE','BTLS','GTLS',['\sigma_{' char(284) '}']});
 
 % best estimator
 bode_fdi({P0,Pest(1,1),SYS.btls},[Pest.freq,Pest.UserData.sG(:,1)], ...
-    'legend',{'TRUE','FRF','BTLS','sG'});
+    'legend',{'TRUE','FRF','BTLS',['\sigma_{' char(284) '}']});
 
 disp('----------------------------------------')
 disp('Parametric estimation')
