@@ -145,7 +145,7 @@ S/N は 35〜44 dB（M = 19 周期）あります。</p>
 <h3 id="frf">要となる図 — FRF、モデル誤差、測定不確かさ</h3>
 <p><img alt="FRF, model error and uncertainty" src="../Examples/plot/Step_6_SelectionValidation_05.png" /></p>
 <p>ML モデルについて、モデル誤差 <code>|Ĝ − G_ML|</code>（赤）は 2 出力とも <strong>FRF より約 19 dB 下</strong>にあり、
-σ_Ĝ（破線）より <strong>約 25 dB（θ_m）／17 dB（θ_l）上</strong>にあります。モデルは FRF によく沿っていますが、
+σ_Ĝ（破線）より <strong>約 25 dB（θ_m）／16 dB（θ_l）上</strong>にあります。モデルは FRF によく沿っていますが、
 残ったものは雑音よりはるかに大きい、ということです。（Pintelon &amp; Schoukens 2012 の Fig. 11-8 も同じ状況で、
 「見た目にはよく合う」モデルのコストが 4964.8、期待値は 95.5 です。）</p>
 <p><strong>なぜ雑音ではないのか。</strong> 雑音分散は、周期励振の周期間のばらつきから推定します。
@@ -178,7 +178,7 @@ ls と gtls はラグ 0 の周りに強い構造（なめらかな系統誤差�
 ときの最尤コストの 95 % 区間</strong>です（F = 240、M = 19 で ≈216〜285）。</p>
 <ul>
 <li><strong>ls / gtls：≈2·10⁶</strong> — ほかより 10〜20 倍悪い（大きなバイアス）。</li>
-<li><strong>wls → nls → ml → btls：1.6·10⁵ → 1.0·10⁵</strong>（H₁₁） — 推定器の順位ははっきり見え、btls と ml が最小です。</li>
+<li><strong>wls → nls → btls → ml：1.6·10⁵ → 1.0·10⁵</strong>（H₁₁） — 推定器の順位ははっきり見え、btls と ml が最小です（合計のコストは ml が最小で、このコストを最小化する推定器として当然の結果です）。</li>
 <li><strong>どれも区間の 200〜10 000 倍上</strong>にあり、雑音の水準には届きません。</li>
 </ul>
 <p><img alt="estimator selection: residual cost" src="../Examples/plot/Step_6_SelectionValidation_03.png" /></p>
@@ -196,7 +196,7 @@ ls と gtls はラグ 0 の周りに強い構造（なめらかな系統誤差�
 <ul>
 <li><strong>最良の推定器：btls / ml</strong>（コストが最小）。<strong>ls / gtls は避ける</strong>（コストが 10〜20 倍で、残差に構造がある）。</li>
 <li><strong>線形モデルとしては十分</strong>：誤差は FRF より ≈19 dB 下です。</li>
-<li><strong>残差は雑音ではない</strong>：残差が測定不確かさより 17〜25 dB 上にあるため、3 つの検定はすべてのモデルを棄却します。
+<li><strong>残差は雑音ではない</strong>：残差が測定不確かさより 16〜25 dB 上にあるため、3 つの検定はすべてのモデルを棄却します。
   その一部は、より豊かなモデルで除けるなめらかなモデル誤差です（FRF より ≈30 dB 下まで）。残りは雑音より
   約 15 dB 上の線ごとのさざ波で、線形モデルでは追えず、Step 4 の非線形ひずみと整合します。</li>
 <li><strong>次の一手</strong>：ランダム位相の実現を複数回測ってひずみを定量化し（<code>time2bla</code>、Step_MIMO4）、

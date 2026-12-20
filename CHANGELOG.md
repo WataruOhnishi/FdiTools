@@ -6,7 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 > 🇯🇵 日本語版: [CHANGELOG_JP.md](CHANGELOG_JP.md)
 
-## [Unreleased]
+## [3.1.0] - 2026-12-20
 
 Fixes found while checking the toolbox against Pintelon & Schoukens (2012).
 Results that change are marked **(changes results)**.
@@ -56,11 +56,40 @@ Results that change are marked **(changes results)**.
   of the stochastic nonlinear distortions of one realization (`sqrt(M)*sG_nl`).
 - `multisine`: a discrete-time `Hampl` is evaluated on the unit circle; an `frd`
   `Hampl` with several inputs uses the response of each input.
+- `time2frf_lpm` (broadband): the Nyquist line is no longer estimated or used
+  as a neighbour (lines 1 .. N/2-1). The last `halfwidth` lines differed from
+  Pintelon's reference implementation `ArbLocalPolyAnal` (up to 30 % in a test); all lines now agree
+  with it to 4e-15. **(changes results)**
+- `mlfdi`: the Jacobian of the numerator used the wrong power of the frequency
+  variable for a transfer function whose numerator order is below the largest
+  one (SIMO with different numerator orders). The iteration did not converge
+  (500 iterations, cost above BTLS); it now converges in about 10 iterations
+  to a lower cost. **(changes results)**
 
 ### Added
+- **Frequency normalisation in the parametric estimators.** `lsfdi`, `wlsfdi`,
+  `nlsfdi`, `mlfdi`, `gtlsfdi` and `btlsfdi` identify continuous-time models
+  in `s/ws`, `ws = 2*pi*sqrt(fmin*fmax)`, and map the result back to `s` on the
+  zero-pole-gain form. Low-order results are unchanged (1e-9 or better); an
+  8th-order model on 10-2000 Hz, where LS/WLS/NLS/ML failed before (relative
+  FRF error about 1), is now fitted down to the noise level.
+- `lsfdi`, `mlfdi`, `gtlsfdi`, `btlsfdi` warn (`FdiTools:multiInput`) when the
+  data have more than one input: they fit every (input, output) pair
+  separately, which is wrong for simultaneously excited inputs. Use the
+  FRF-based estimators or `frf2modal` for MIMO.
 - `multisine`: `options.seed` (integer or `'shuffle'`) for independent
   random-phase realizations; `options.Fa`, `.W`, `.H` are passed to the
   crest-factor compression. Without `seed` the signal is the same as in v3.0.
+
+### Removed
+- `ssfdi` (subspace identification, marked work in progress): outside the scope
+  of the toolbox.
+
+### Verified in this release
+- `multisine` options `H`/`W` (input-output crest-factor compression: output
+  crest factor 3.1 -> 1.4 on a resonant system) and a multi-input `frd`
+  `Hampl`; the NaN variance of the MIMO LPM without degrees of freedom.
+- `Tutorial_3_nonlinear_out` (Simulink) runs; its figures are regenerated.
 
 ### Documentation
 - Help of `cr_rao` (per-component variances; returns the Fisher information),

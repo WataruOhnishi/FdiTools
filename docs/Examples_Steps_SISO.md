@@ -139,7 +139,7 @@ signal-to-noise ratio of 35–44 dB (M = 19 periods).
 ![FRF, model error and uncertainty](../Examples/plot/Step_6_SelectionValidation_05.png)
 
 For the ML model: the model error `|Ĝ − G_ML|` (red) lies about **19 dB below
-the FRF** on both outputs, and about **25 dB (θ_m) / 17 dB (θ_l) above σ_Ĝ**
+the FRF** on both outputs, and about **25 dB (θ_m) / 16 dB (θ_l) above σ_Ĝ**
 (dashed). The model follows the FRF well, yet what is left over is far larger
 than the noise. (Compare Fig. 11-8 of Pintelon & Schoukens 2012, where a model
 that "looks good" has a cost of 4964.8 against an expected 95.5.)
@@ -190,8 +190,9 @@ logarithmic axis; the **dashed lines are the 95 % interval** the ML cost would
 have if the residual were noise only (≈ 216–285 for F = 240, M = 19).
 
 - **ls / gtls: ≈ 2·10⁶** — a factor 10–20 worse than the others (large bias).
-- **wls → nls → ml → btls: 1.6·10⁵ → 1.0·10⁵** (H₁₁) — the ranking of the
-  estimators is still clear, btls and ml lowest.
+- **wls → nls → btls → ml: 1.6·10⁵ → 1.0·10⁵** (H₁₁) — the ranking of the
+  estimators is still clear, btls and ml lowest (ml has the lowest total cost,
+  as it should: it minimises this cost).
 - **All of them are 200–10 000 times above the interval**: none reaches the
   noise level.
 
@@ -220,7 +221,7 @@ expected residual cost.
 - **The model is adequate as a linear model**: its error is ≈ 19 dB below the
   FRF.
 - **The residual is not noise**: all three tests reject every model, because the
-  residual is 17–25 dB above the measurement uncertainty. Part of it is smooth
+  residual is 16–25 dB above the measurement uncertainty. Part of it is smooth
   model error that a richer model removes (down to ≈ 30 dB below the FRF); the
   rest is a line-to-line ripple about 15 dB above the noise that no linear
   model can follow, consistent with the nonlinear distortions of Step 4.

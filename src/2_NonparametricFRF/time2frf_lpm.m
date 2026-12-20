@@ -20,6 +20,7 @@ function [FRF,freq,sG,T] = time2frf_lpm(u,y,fs,varargin)
 %
 % BROADBAND mode (default) -- consecutive-bin local polynomial on the whole
 %   record DFT, for arbitrary / non-periodic excitation.
+%   Returned lines: 1 .. N/2-1 (DC and the Nyquist line are not estimated).
 %
 % u,y     : time-domain input (N x 1) and output (N x nrofo)
 % fs      : sampling frequency [Hz]
@@ -112,7 +113,10 @@ if periodic
     end
 else
     % ===== BROADBAND LPM (consecutive bins of the whole-record DFT) ========
-    Mmax = floor(Ntot/2);
+    % lines 1 .. N/2-1: the Nyquist line (N even) is excluded, because its DFT
+    % is real-valued and it has no neighbours above it (as in Pintelon's
+    % reference implementation ArbLocalPolyAnal; with it the last 'halfwidth' lines differed).
+    Mmax = floor((Ntot-1)/2);
     U = fft(u); Y = fft(y);
     Uvec = U(2:Mmax+1);                      % skip DC; bin m -> freq m*fs/Ntot
     Yvec = Y(2:Mmax+1,:);

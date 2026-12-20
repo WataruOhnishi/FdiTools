@@ -15,6 +15,16 @@ nrofb = sum(M_mh-M_ml)+nrofh;       % number of numerator coefficients
 M_mh=M_mh'; M_ml=M_ml';             % vectorize numerator sizes
 M_mh = M_mh(:); M_ml = M_ml(:);
 
+if nrofi > 1
+    warning('FdiTools:multiInput', ['%s: with more than one input every (input,output) ', ...
+        'pair is fitted as Y_o = G_oi*X_i, which holds only if one input is active per ', ...
+        'data set. For simultaneous inputs use the FRF-based estimators (wlsfdi/nlsfdi ', ...
+        'on the FRF matrix of time2frf_ml) or frf2modal.'], mfilename);
+end
+
+% Frequency normalisation (continuous time): identify in s/ws, see fdi_fnorm
+[freq,wsc] = fdi_fnorm(freq,cORd);
+
 % Calculation of frequency axis
 if     (cORd == 'c'),   waxis = 1i*2*pi*freq;
 elseif (cORd == 'd'),   waxis = exp(1i*2*pi*freq/fs);
@@ -55,5 +65,6 @@ y = pinv(J)*b;
 if cORd == 'd', Hls = ba2hm(Bls,Als,nrofi,nrofo,1/fs);
 else,           Hls = ba2hm(Bls,Als,nrofi,nrofo);
 end
+Hls = fdi_fdenorm(Hls,wsc); waxis = waxis*wsc;   % back to s
 
 end

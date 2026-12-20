@@ -9,12 +9,18 @@ FdiTools
 > を継承し大幅にアップグレードした版です。
 > オリジナルのリポジトリはそちらで引き続き公開されています。本版では
 > `iodata` コンテナ、局所多項式法 (LPM)、および MIMO の FRF/LPM/BLA を追加しています。
-> 下記の **3.0 の新機能** を参照してください。
+> 下記の **3.1 の新機能**・**3.0 の新機能** を参照してください。現在のバージョン：**3.1.0**。
 > v2.x からの移行は [移行ガイド](CHANGELOG.md) を参照してください。
 
 主要参考文献:<br>
 - R. Pintelon and J. Schoukens, *System Identification: A Frequency Domain Approach*, 2nd ed., Wiley-IEEE Press, 2012.
 - J. Schoukens, R. Pintelon, Y. Rolain, *Mastering System Identification in 100 Exercises*, Wiley-IEEE Press, 2012.
+
+## 3.1 の新機能
+- **Pintelon & Schoukens (2012) と照らした修正** — GTLS/BTLS（GTLS の最小点を返していませんでした）、検証の 3 関数（限界と正規化）、MIMO の FRF の不確かさ、`mlfdi`（分子の次数が違う SIMO モデルのヤコビ行列）、ナイキスト周波数付近の任意励振 LPM など。**結果が変わる**ものがあります。[変更履歴](CHANGELOG_JP.md) を参照してください。
+- **周波数の正規化**（すべてのパラメトリック推定器） — 高次の連続時間モデル（たとえば 2 kHz までの 8 次）が数値的に破綻しなくなりました。
+- **`multisine`** — 独立なランダム位相の実現を作る `seed`（BLA の測定用）。odd・odd-odd 格子が正しい高調波に乗ります。
+- **離散時間モデル**がサンプル時間を持ちます。
 
 ## 3.0 の新機能
 - **`iodata`** — System Identification Toolbox **なし**で動作する、`iddata` 互換の時間領域データコンテナ（利用可能な場合は `toIddata`/`fromIddata` で変換）。パイプライン全体の時間領域側を統一します。
@@ -116,15 +122,23 @@ addpath(genpath('src'))     % adds src and all sub-packages (incl. @iodata)
 <img src="Examples/plot/twomass.jpg?raw=true" width="400">
 
 ## ExcitationDesign
-<img src="Examples/plot/1_Multisine.png?raw=true" width="600">
+<img src="Examples/plot/Step_1_ExcitationDesign_01.png?raw=true" width="600">
 
 ## NonparametricFRF
-<img src="Examples/plot/2_FRFest.png?raw=true" width="600">
+FRF と 95 % 信頼帯（**振幅と位相の両方**）:
+
+<img src="Examples/plot/Step_2_NonparametricFRF_04.png?raw=true" width="600">
 
 ## NonlinearDistortions
-<img src="Examples/plot/3_NL.png?raw=true" width="600">
+<img src="Examples/plot/Step_4_NonlinearDistortions_01.png?raw=true" width="600">
 
 ## ParametricEstimation
-<img src="Examples/plot/4_deterministic.png?raw=true" width="600">
+<img src="Examples/plot/Step_5_ParametricEstimation_01.png?raw=true" width="600">
 
-<img src="Examples/plot/4_stochastic.png?raw=true" width="600">
+<img src="Examples/plot/Step_5_ParametricEstimation_02.png?raw=true" width="600">
+
+## SelectionValidation
+FRF、モデル誤差、測定の不確かさ：線形モデルは FRF に沿っていますが（誤差は FRF より約 19 dB 下）、
+残差は雑音よりずっと上にあります（[SISO Steps ギャラリー](docs/Examples_Steps_SISO_JP.md) の Step 6 を参照）:
+
+<img src="Examples/plot/Step_6_SelectionValidation_05.png?raw=true" width="600">

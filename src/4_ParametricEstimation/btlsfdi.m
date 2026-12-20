@@ -54,6 +54,9 @@ else % FdiTools classical input
 end
 
 
+% Frequency normalisation (continuous time): identify in s/ws, see fdi_fnorm
+[freq,wsc] = fdi_fnorm(freq,cORd);
+
 nrofi = size(X,2);                      % number of inputs
 nrofo = size(Y,2);                      % number of outputs
 nrofh = nrofi*nrofo;                    % number of transfer functions
@@ -157,6 +160,7 @@ end
 if cORd == 'd', Hbtls = ba2hm(Bb,Ab,nrofi,nrofo,1/fs);
 else,           Hbtls = ba2hm(Bb,Ab,nrofi,nrofo);
 end
+Hbtls = fdi_fdenorm(Hbtls,wsc); Hgtls = fdi_fdenorm(Hgtls,wsc);   % back to s
 
 end
 
