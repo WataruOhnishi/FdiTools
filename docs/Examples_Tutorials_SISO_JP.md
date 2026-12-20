@@ -44,20 +44,21 @@
 
 ![exp 1 crest factors](../Examples/plot/Tutorial_2_iterative_01.png)
 ![exp 1 spectra](../Examples/plot/Tutorial_2_iterative_02.png)
-![exp 1 time data](../Examples/plot/Tutorial_2_iterative_03.png)
-![exp 1 FRF](../Examples/plot/Tutorial_2_iterative_04.png)
-![exp 2 crest factors](../Examples/plot/Tutorial_2_iterative_05.png)
-![exp 2 spectra](../Examples/plot/Tutorial_2_iterative_06.png)
-![exp 2 time data](../Examples/plot/Tutorial_2_iterative_07.png)
-![exp 2 FRF](../Examples/plot/Tutorial_2_iterative_08.png)
-![exp 3 crest factors](../Examples/plot/Tutorial_2_iterative_09.png)
-![exp 3 spectra](../Examples/plot/Tutorial_2_iterative_10.png)
-![exp 3 time data](../Examples/plot/Tutorial_2_iterative_11.png)
-![exp 3 FRF](../Examples/plot/Tutorial_2_iterative_12.png)
+![exp 1 FRF](../Examples/plot/Tutorial_2_iterative_03.png)
+![exp 2 crest factors](../Examples/plot/Tutorial_2_iterative_04.png)
+![exp 2 spectra](../Examples/plot/Tutorial_2_iterative_05.png)
+![exp 2 time data](../Examples/plot/Tutorial_2_iterative_06.png)
+![exp 2 FRF](../Examples/plot/Tutorial_2_iterative_07.png)
+![exp 3 crest factors](../Examples/plot/Tutorial_2_iterative_08.png)
+![exp 3 spectra](../Examples/plot/Tutorial_2_iterative_09.png)
+![exp 3 time data](../Examples/plot/Tutorial_2_iterative_10.png)
+![exp 3 FRF](../Examples/plot/Tutorial_2_iterative_11.png)
 
 単一実験と反復実験の比較、および結果として得られる推定誤差：
 
-![single experiment FRF](../Examples/plot/Tutorial_2_iterative_13.png)
+![single experiment FRF with 95% band](../Examples/plot/Tutorial_2_iterative_12.png)
+![iterative experiment FRF with 95% band](../Examples/plot/Tutorial_2_iterative_13.png)
+*影は 95% 信頼帯（frfconf × sG、振幅と位相の両方）。反復設計により 100 Hz 以上の帯が細くなる。帯が ±180° 全体を覆う帯域では位相を信用できない。*
 ![estimation error: single vs iterative](../Examples/plot/Tutorial_2_iterative_14.png)
 *重要な結果：反復設計により、対象とした高周波域での推定誤差が低減する。*
 
