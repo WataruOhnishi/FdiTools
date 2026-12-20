@@ -1,6 +1,6 @@
 function [Hls,waxis] = lsfdi(X,Y,freq,n,M_mh,M_ml,cORd,fs)
-%LLSFDI - Linear Least Squares FDI (MIMO).
-%   [Hls,waxis] = lsfdi(FRF,freq,FRF_W,n,M_mh,M_ml,cORd,fs)
+%LSFDI - Linear Least Squares FDI (MIMO).
+%   [Hls,waxis] = lsfdi(X,Y,freq,n,M_mh,M_ml,cORd,fs)
 % X,Y,freq  : Input & output frequency domain data
 % n,mh,ml   : Order of the denominator/nominator polynomials
 % cORd, fs  : Continuous 'c' or discrete 'd' model identification

@@ -1,7 +1,9 @@
 function [X,Y,FRF,freq,Gbla,sX2,sY2,cXY,sCR] = time2bla(x,y,fs,fl,fh,df)
 %TIME2BLA - Best Linear Approximation of FRF.
 %   [X,Y,FRF,freq,Gbla,sX2,sY2,cXY,sCR] = time2bla(x,y,fs,fl,fh,df)
-% x, y      : data vectors of periodic broad-band measurement
+% x, y      : periodic broad-band measurement, one COLUMN per realization
+%             (rows = time samples, an integer number of periods fs/df).
+%             A single realization may also be given as a row vector.
 % fs,df     : sampling frequency and frequency resolution
 % fl,fh     : lowest & highest frequency of excitated band
 % Gbla      : rows: BLA, total std, noise std, std of the stochastic
@@ -21,9 +23,14 @@ nrofs = fs/df;                                      % number of samples
 nl = ceil(fl/df); nh = floor(fh/df);                % frequency range
 freq = double((nl:1:nh)'/(nrofs/fs));               % frequency lines
 nroff=length(freq);                                 % number of lines
-nrofp = double(floor(length(x)/nrofs));             % number of periods
-nrofm = min(size(x));                               % number of measures
-if size(x,1) < size(x,2), x=x'; y=y'; end
+if size(x,1) < nrofs && size(x,2) >= nrofs          % row-wise data
+    x = x.'; y = y.';
+end
+if size(x,1) < nrofs
+    error('time2bla:size','x must hold at least one period (fs/df = %g samples) per column.',nrofs);
+end
+nrofp = double(floor(size(x,1)/nrofs));             % number of periods
+nrofm = size(x,2);                                  % number of measures
 
 % FFT
 Xs=zeros(nrofm,nrofp,nrofs); %(M,P,S)

@@ -43,13 +43,19 @@ Results that change are marked **(changes results)**.
   return a discrete-time model with `Ts = 1/fs` (it was a continuous-time model
   holding the z-domain coefficients). `ba2hm` takes `Ts` as optional 5th
   argument and no longer needs the Signal Processing Toolbox.
-- `pretreat`: `trend = 1` removes a linear drift (it did nothing).
 - `time2frf_lpm`: the broadband mode works with its defaults (half window
   `order+3`); the periodic mode warns when the half window or the order is
   reduced, instead of failing or changing them silently; the MIMO variance is
   NaN, not 0, when no degree of freedom is left.
 - `time2frf_h1`: `fl`, `fh` are in Hz for every `df`. `time2frf_log`: the
   coherence is computed from all blocks.
+- `time2bla` (matrix): the data are no longer transposed silently when there
+  are more realizations than samples per period (one column per realization).
+- `time2bla` (iodata): SISO/SIMO data (one experiment per realization) gave NaN
+  at every line; now agrees with the matrix version. New field `sG_s`, the std
+  of the stochastic nonlinear distortions of one realization (`sqrt(M)*sG_nl`).
+- `multisine`: a discrete-time `Hampl` is evaluated on the unit circle; an `frd`
+  `Hampl` with several inputs uses the response of each input.
 
 ### Added
 - `multisine`: `options.seed` (integer or `'shuffle'`) for independent

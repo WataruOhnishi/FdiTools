@@ -79,18 +79,22 @@ for i=1:nrofi %iは入力数
         if strcmp(Hampl(i).FrequencyUnit,'Hz')
             Lia = ismembertol(harm.df*(0:1:nrofs/2-1)',Hampl(i).freq);
             Hampl2 = frd(zeros(size((0:1:nrofs/2-1)')),harm.df*(0:1:nrofs/2-1)','FrequencyUnit','Hz');
-            Hampl2.resp(Lia) = Hampl.resp;
+            Hampl2.resp(Lia) = Hampl(i).resp;
             Mag = abs(squeeze(Hampl2.resp));
         elseif strcmp(Hampl(i).FrequencyUnit,'rad/s')
             Lia = ismembertol(2*pi*harm.df*(0:1:nrofs/2-1)',Hampl(i).freq);
             Hampl2 = frd(zeros(size((0:1:nrofs/2-1)')),2*pi*harm.df*(0:1:nrofs/2-1)','FrequencyUnit','rad/s');
-            Hampl2.resp(Lia) = Hampl.resp;
+            Hampl2.resp(Lia) = Hampl(i).resp;
             Mag = abs(squeeze(Hampl2.resp));
         else, error('error in FrequencyUnit'); 
         end
     else
-        [Bn,An] = tfdata(Hampl(i),'v');
-        Mag = abs(polyval(Bn,w)./polyval(An,w));
+        if Hampl(i).Ts ~= 0                 % discrete-time amplitude filter
+            Mag = abs(squeeze(freqresp(Hampl(i),imag(w))));
+        else
+            [Bn,An] = tfdata(Hampl(i),'v');
+            Mag = abs(polyval(Bn,w)./polyval(An,w));
+        end
     end
     X(ex) = Mag(ex);
     for j=1:nrofi %jは実験回数
