@@ -137,6 +137,8 @@ while (iter<max_iter)&&(abs(relerror)>max_err)
   fprintf('Iter %g: cost = %g, err = %g, r = %g \n',...
            iter, cost0, relerror0, relax)
 end
-Hnls = ba2hm(Bn,An,nrofi,nrofo);
+if cORd == 'd', Hnls = ba2hm(Bn,An,nrofi,nrofo,1/fs);
+else,           Hnls = ba2hm(Bn,An,nrofi,nrofo);
+end
 
 end

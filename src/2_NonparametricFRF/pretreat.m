@@ -5,7 +5,11 @@ function [y,time] = pretreat(x,nrofs,varargin)
 % nrofs : number of samples per signal period
 % fs    : sampling frequency
 % nroft : number of transient periods
-% trend : flag for trend removal {0,1}
+% trend : flag for trend removal {0,1}. 1 removes a linear drift: its
+%         slope is estimated from the period means (a periodic signal has
+%         the same mean in every period, so the slope of the period means
+%         is the drift alone) and the ramp is subtracted in every period.
+%         Needs at least 2 periods.
 % y     : transient, offset and trend removed data
 % Author: Thomas Beauduin, KULeuven, 2014
 %%%%%
@@ -30,10 +34,10 @@ for k=1:nrofc
             D(n,m) = D(n,m) - Da(m);
         end
     end
-    if trend > 0                        % Trend Removal
-        for m=1:nrofp
-            D(:,m) = detrend(D(:,m),0); % remove average value
-        end
+    if trend > 0 && nrofp > 1           % Trend Removal (linear drift)
+        c = polyfit((0:nrofp-1),Da,1);  % slope of the period means
+        ramp = c(1)/nrofs*((0:nrofs-1)'-(nrofs-1)/2);
+        D = D - repmat(ramp,1,nrofp);
     end
     y(:,k) = D(:);
 end

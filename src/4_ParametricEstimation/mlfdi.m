@@ -102,7 +102,7 @@ while (iter<iterno)&&(relerror>relvar)
             sqrt( sX2(:,i).*(abs(Num(:,h)).^2) ...
                 + sY2(:,o).*(abs(Den).^2) ...
                 - 2*real(cXY(:,h).*Den.*conj(Num(:,h))) );
-      E((h-1)*nroff+1:h*nroff) = Num(:,h).*X(:,i) - Den.*Y(:,h);
+      E((h-1)*nroff+1:h*nroff) = Num(:,h).*X(:,i) - Den.*Y(:,o);
       for j=2:n+1
           WW = - Y(:,o).*P(:,j)./SE((h-1)*nroff+1:h*nroff) ...
                - E((h-1)*nroff+1:h*nroff)./(SE((h-1)*nroff+1:h*nroff).^3)...
@@ -146,6 +146,8 @@ while (iter<iterno)&&(relerror>relvar)
   fprintf('Iter %g: index = %g, cost = %g, rel.err = %g\n',...
            iter,iter0,cost0,relerror0)   
 end
-Hml = ba2hm(Bml,Aml,nrofi,nrofo);
+if cORd == 'd', Hml = ba2hm(Bml,Aml,nrofi,nrofo,1/fs);
+else,           Hml = ba2hm(Bml,Aml,nrofi,nrofo);
+end
 
 end

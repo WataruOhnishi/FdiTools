@@ -62,6 +62,8 @@ for i=1:2
     Ajw = P_fr*Awls';
     FRF_W = FRF_W./kron(ones(1,nrofh),abs(Ajw));
 end
-Hwls = ba2hm(Bwls,Awls,nrofi,nrofo);
+if cORd == 'd', Hwls = ba2hm(Bwls,Awls,nrofi,nrofo,1/fs);
+else,           Hwls = ba2hm(Bwls,Awls,nrofi,nrofo);
+end
 
 end

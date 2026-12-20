@@ -6,6 +6,60 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 > 🇯🇵 日本語版: [CHANGELOG_JP.md](CHANGELOG_JP.md)
 
+## [Unreleased]
+
+Fixes found while checking the toolbox against Pintelon & Schoukens (2012).
+Results that change are marked **(changes results)**.
+
+### Fixed
+- `gtlsfdi`, `btlsfdi`: the square root of the column covariance was never the
+  Cholesky factor (`try chol(A)` used an undefined variable), so the GTLS
+  estimate was not the minimiser of the GTLS cost. The column covariance is now
+  valid for discrete-time models too, and the MIMO numerator columns are placed
+  correctly. **(changes results)**
+- `chi2test`: the bound is now the 95 % point of chi^2(2) times `sCR^2`
+  (it was the 99.5 % point times `sCR/2`). `residtest`: the residual is
+  normalised by `sqrt(2)*sCR`. Both take `sCR` as returned by `time2frf_ml`
+  (per-component std). **(changes results)**
+- `costtest`: for `relax = 1` the cost is the maximum-likelihood cost printed by
+  `mlfdi`, and the interval is `(M-1)/(M-2)*(F-ntheta/2)` +/- 2 std. Discrete-time
+  models are evaluated on the unit circle. **(changes results)**
+- `time2frf_ml` (MIMO, iodata): `sG` is the full complex std (it was the
+  per-component value, 1/sqrt(2) of the SISO convention) and includes the input
+  noise and the input-output correlation. `time2bla` (iodata) therefore no longer
+  reports nonlinear distortions for a linear system. **(changes results)**
+- `time2frf_ml` (matrix core): odd and odd-odd multisines return the excited
+  lines only, as quasi-log multisines already did. `FRFn` is divided by 2 so
+  that it is the noise level of the period-averaged spectrum. **(changes results)**
+- `time2nld`: `Yn` divided by 2 (same reason, it was 6 dB too high); bands whose
+  number of lines is not a multiple of 4 no longer raise an error.
+- `time2bla` (matrix): the nonlinear-distortion std is 0 when the total variance
+  is below the noise variance (it was `abs` of the difference); `sCR` is
+  returned as 9th output.
+- `multisine`: `'odd'` and `'odd-odd'` always excite the harmonics 2k+1 and
+  4k+1, whatever `fl` is. The global random stream is no longer reseeded.
+- `mlfdi`: index error with more than one input (`Y(:,h)` -> `Y(:,o)`).
+- `lsfdi`, `wlsfdi`, `nlsfdi`, `mlfdi`, `gtlsfdi`, `btlsfdi` with `cORd = 'd'`
+  return a discrete-time model with `Ts = 1/fs` (it was a continuous-time model
+  holding the z-domain coefficients). `ba2hm` takes `Ts` as optional 5th
+  argument and no longer needs the Signal Processing Toolbox.
+- `pretreat`: `trend = 1` removes a linear drift (it did nothing).
+- `time2frf_lpm`: the broadband mode works with its defaults (half window
+  `order+3`); the periodic mode warns when the half window or the order is
+  reduced, instead of failing or changing them silently; the MIMO variance is
+  NaN, not 0, when no degree of freedom is left.
+- `time2frf_h1`: `fl`, `fh` are in Hz for every `df`. `time2frf_log`: the
+  coherence is computed from all blocks.
+
+### Added
+- `multisine`: `options.seed` (integer or `'shuffle'`) for independent
+  random-phase realizations; `options.Fa`, `.W`, `.H` are passed to the
+  crest-factor compression. Without `seed` the signal is the same as in v3.0.
+
+### Documentation
+- Help of `cr_rao` (per-component variances; returns the Fisher information),
+  `t2f` (zero padding, scaling), `prbs` (argument order), `time2frf_log`.
+
 ## [3.0.1] - 2026-06-18
 
 ### Changed

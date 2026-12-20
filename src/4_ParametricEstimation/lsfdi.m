@@ -52,6 +52,8 @@ J = [real(P(:,2:n+1)) -real(Q);imag(P(:,2:n+1)) -imag(Q)];
 b = -1*[real(P(:,1)) ; imag(P(:,1))];
 y = pinv(J)*b;
 [Bls,Als] = theta2ba(y,n,M_mh,M_ml);
-Hls = ba2hm(Bls,Als,nrofi,nrofo);
+if cORd == 'd', Hls = ba2hm(Bls,Als,nrofi,nrofo,1/fs);
+else,           Hls = ba2hm(Bls,Als,nrofi,nrofo);
+end
 
 end
